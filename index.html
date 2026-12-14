@@ -728,7 +728,7 @@ const persist=()=>{
   if(started()){const h='#'+progCode();if(location.hash!==h)try{location.replace(h)}catch(e){}}
 };
 // progress carried in the page address comes back even when the browser lost its storage
-if(/^#s-/.test(location.hash))mergeCode(location.hash);
+if(/^#s-/.test(location.hash)&&mergeCode(location.hash))persist();
 // players who finished the old last level carry on into the new chapters
 save.unlocked=Math.min(COUNT,Math.max(save.unlocked,1+Math.max(0,...Object.keys(save.stars).map(Number))));
 const totalStars=()=>Object.values(save.stars).reduce((a,b)=>a+b,0);
